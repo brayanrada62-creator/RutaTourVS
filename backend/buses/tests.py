@@ -132,11 +132,18 @@ class MigracionDuplicadosTest(TransactionTestCase):
         viejas = ejecutor.loader.project_state(
             [("buses", "0003_remove_bus_conductor_alter_asiento_id_alter_bus_id_and_more")]).apps
         BC = viejas.get_model("buses", "Bus_Conductor")
-        e = Escenario()
-        bus = viejas.get_model("buses", "Bus").objects.get(id=e.bus_a.id)
-        u = viejas.get_model("usuarios", "Usuario").objects.only("id").get(id=e.cond_a.id)
+        # El esquema anterior exige tipo_bus: no se pueden usar los modelos actuales de Escenario.
+        agencia = Agencia.objects.create(nombre="Migración", nit="M1", direccion="d", telefono="1", correo="m@rt.co")
+        rol, _ = Rol.objects.get_or_create(id=3, defaults={"rol": "conductor"})
+        u = Usuario.objects.create(nombre_completo="Conductor", rol=rol, tipo_documento="CC",
+                                   numero_documento="900001", correo="migracion@rt.co", telefono="1", contrasena="prueba")
+        tipo = viejas.get_model("buses", "TipoBus").objects.create(
+            nombre="T", capacidad=10, descripcion="", agencia_id=agencia.id)
+        bus = viejas.get_model("buses", "Bus").objects.create(
+            placa="MIG001", marca="m", modelo="m", estado="activo", fecha_registro=timezone.now(),
+            agencia_id=agencia.id, tipo_bus=tipo)
         for _ in range(3):
-            BC.objects.create(bus=bus, conductor=u)
+            BC.objects.create(bus_id=bus.id, conductor_id=u.id)
         ejecutor = MigrationExecutor(connection)
         ejecutor.loader.build_graph()
         ejecutor.migrate([("buses", "0004_bus_conductor_unico")])

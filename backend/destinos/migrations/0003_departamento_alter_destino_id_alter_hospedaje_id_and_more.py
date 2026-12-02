@@ -39,7 +39,16 @@ def migrar_texto_a_fk(apps, schema_editor):
     por_nombre = {normalizar(d.nombre): d for d in Departamento.objects.all()}
 
     with schema_editor.connection.cursor() as cursor:
-        cursor.execute("SELECT id, departamento_id FROM destino")
+        columnas = {
+            columna.name
+            for columna in schema_editor.connection.introspection.get_table_description(
+                cursor, "destino"
+            )
+        }
+        # Una base nueva conserva el nombre de 0001; las bases antiguas usaban _id.
+        columna_texto = "departamento" if "departamento" in columnas else "departamento_id"
+        columna_sql = schema_editor.quote_name(columna_texto)
+        cursor.execute(f"SELECT id, {columna_sql} FROM destino")
         filas = cursor.fetchall()
 
     with schema_editor.connection.cursor() as cursor:
