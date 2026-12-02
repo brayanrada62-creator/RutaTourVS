@@ -8,7 +8,9 @@ from drf_yasg.utils import swagger_auto_schema
 from usuarios.paginacion import paginar
 from usuarios.permisos import usuario_de
 
-from .models import DispositivoFCM, Notificacion, PreferenciaNotificacion
+from usuarios.views import DispositivoView  # alias del mismo recurso para APK antiguos y nuevos
+
+from .models import Notificacion, PreferenciaNotificacion
 from .servicio import notificacion_json, tipo_activo, tipos_del_usuario
 
 # Todas las vistas filtran por el usuario del token: nadie ve ni toca avisos ajenos.
@@ -78,21 +80,3 @@ class PreferenciaView(APIView):
         from .models import Tipo
         etiquetas = dict(Tipo.choices)
         return [{"tipo": t, "nombre": etiquetas[t], "activa": tipo_activo(usuario, t)} for t in tipos_del_usuario(usuario)]
-
-
-class DispositivoView(APIView):
-    @swagger_auto_schema(operation_description="Registrar o actualizar el token FCM de este teléfono. Cuerpo: {token, plataforma}. "
-                                               "Si el token ya existía (otro usuario en el mismo teléfono), pasa a ser de quien llama.")
-    def post(self, request):
-        token = (request.data.get("token") or "").strip()
-        if not token or len(token) > 255:
-            return Response({"message": "Falta el token del dispositivo"}, status=status.HTTP_400_BAD_REQUEST)
-        plataforma = (request.data.get("plataforma") or "android")[:20]
-        DispositivoFCM.objects.update_or_create(token=token, defaults={"usuario": usuario_de(request), "plataforma": plataforma})
-        return Response({"mensaje": "Dispositivo registrado"})
-
-    @swagger_auto_schema(operation_description="Quitar el token FCM de este teléfono (al cerrar sesión). Solo borra los tokens míos.")
-    def delete(self, request):
-        token = (request.data.get("token") or "").strip()
-        DispositivoFCM.objects.filter(usuario=usuario_de(request), token=token).delete()
-        return Response({"mensaje": "Dispositivo eliminado"})

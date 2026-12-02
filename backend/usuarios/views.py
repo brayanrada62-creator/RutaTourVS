@@ -34,6 +34,7 @@ from rest_framework_simplejwt.tokens import RefreshToken
 from rest_framework_simplejwt.token_blacklist.models import BlacklistedToken, OutstandingToken
 from drf_yasg import openapi
 
+from .legal import validar_aceptacion, guardar_aceptacion
 from .serializer import (
     error_telefono,
     UsuarioEditarEntrada, UsuarioEntrada, loginSerializer, AgenciaEntrada, MensajeSalida,
@@ -437,7 +438,7 @@ class DispositivoView(APIView):
             return Response({"message": "Falta el token del dispositivo"}, status=status.HTTP_400_BAD_REQUEST)
         plataforma = str(request.data.get("plataforma") or "android")[:20]
         Dispositivo.objects.update_or_create(token=token, defaults={"usuario": usuario_de(request), "plataforma": plataforma})
-        return Response({"message": "Dispositivo registrado"})
+        return Response({"message": "Dispositivo registrado", "mensaje": "Dispositivo registrado"})
 
     @swagger_auto_schema(
         operation_description="Al cerrar sesión: deja de enviar notificaciones a este teléfono (solo borra tokens propios).",
@@ -448,7 +449,7 @@ class DispositivoView(APIView):
     def delete(self, request):
         token = str(request.data.get("token") or "").strip()
         Dispositivo.objects.filter(token=token, usuario=usuario_de(request)).delete()
-        return Response({"message": "Dispositivo borrado"})
+        return Response({"message": "Dispositivo borrado", "mensaje": "Dispositivo eliminado"})
 
 
 class LoginView(APIView):
@@ -831,6 +832,7 @@ class UsuarioView(APIView):
 
         yo = usuario_de(request)
         registro_publico = not request.user.is_authenticated
+        documento_legal = validar_aceptacion(request.data.get('aceptacion_legal')) if registro_publico else None
         if registro_publico:
             rol_id, agencia_id = ROL_CLIENTE, None
             error = error_registro(nombre_completo, correo, numero_documento, telefono, contrasena)
@@ -912,6 +914,7 @@ class UsuarioView(APIView):
                 licencia_pdf=licencia_pdf,
                 foto=foto,
             )
+            guardar_aceptacion(usuario, documento_legal)
             if huerfano is not None:
                 # Sus sesiones viejas no sirven para la cuenta nueva: se revocan antes de reutilizarla.
                 revocar_sesiones(huerfano)

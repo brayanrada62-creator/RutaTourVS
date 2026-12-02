@@ -4,12 +4,15 @@ Solo los administradores (rol 2) se conectan, y cada uno se une únicamente a su
 `notif_usuario_<id>`; así nadie recibe avisos de otra agencia (el alcance lo decide `notificar`, no el panel).
 Requiere `channels` (ver config/asgi.py); sin él este módulo no se importa y la API REST sigue igual.
 """
+import logging
 from urllib.parse import parse_qs
 
 from channels.db import database_sync_to_async
 from channels.generic.websocket import AsyncJsonWebsocketConsumer
 
 from .ws import grupo_de
+
+logger = logging.getLogger(__name__)
 
 CODIGO_SIN_SESION = 4401
 CODIGO_SIN_PERMISO = 4403
@@ -48,13 +51,25 @@ class AlertasConsumer(AsyncJsonWebsocketConsumer):
         if usuario is None:
             await self.close(code=CODIGO_SIN_PERMISO)
             return
-        self.grupo = grupo_de(usuario.id)
-        await self.channel_layer.group_add(self.grupo, self.channel_name)
+        if self.channel_layer is None:
+            await self.close(code=1013)
+            return
+        grupo = grupo_de(usuario.id)
+        try:
+            await self.channel_layer.group_add(grupo, self.channel_name)
+        except Exception:
+            logger.exception("No se pudo conectar al canal de notificaciones")
+            await self.close(code=1013)
+            return
+        self.grupo = grupo
         await self.accept()
 
     async def disconnect(self, code):
         if self.grupo:
-            await self.channel_layer.group_discard(self.grupo, self.channel_name)
+            try:
+                await self.channel_layer.group_discard(self.grupo, self.channel_name)
+            except Exception:
+                logger.exception("No se pudo retirar la conexión del canal")
 
     async def alerta(self, evento):
         """Mensaje de ws.emitir(): se reenvía tal cual (titulo, mensaje, fecha + campos de la notificación)."""

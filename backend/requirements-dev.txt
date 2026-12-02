@@ -1,0 +1,3 @@
+-r requirements.txt
+# channels.testing necesita Daphne para las pruebas ASGI.
+daphne==4.2.3

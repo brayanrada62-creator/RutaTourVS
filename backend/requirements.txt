@@ -6,7 +6,6 @@ django-cors-headers==4.9.0
 djangorestframework==3.17.1
 djangorestframework-simplejwt==5.5.1
 drf-yasg==1.21.15
-firebase-admin==7.6.0
 gunicorn==26.2.0
 inflection==0.5.1
 mysqlclient==2.2.8
@@ -20,5 +19,10 @@ tzdata==2026.2
 uritemplate==4.2.0
 whitenoise==6.12.0
 python-dotenv
-# Push de notificaciones (FCM). Sin FIREBASE_CREDENTIALS_FILE no hace nada; el historial funciona igual.
+# Firebase compartido por chat y avisos del sistema.
 firebase-admin==7.8.0
+
+# WebSocket y capa compartida entre procesos ASGI.
+channels==4.3.2
+channels-redis==4.3.0
+uvicorn[standard]==0.49.0

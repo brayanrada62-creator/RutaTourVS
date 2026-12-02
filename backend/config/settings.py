@@ -60,6 +60,7 @@ INSTALLED_APPS = [
     'destinos',
     'planes',
     'notificaciones',
+    'channels',
 ]
 # CORS: en Render definir CORS_ALLOWED_ORIGINS con el dominio del panel Angular,
 # separado por comas (ej. https://rutatour-admin.onrender.com). Sin la variable se permite todo.
@@ -131,6 +132,20 @@ TEMPLATES = [
 ]
 
 WSGI_APPLICATION = 'config.wsgi.application'
+ASGI_APPLICATION = 'config.asgi.application'
+
+# Sin Redis la API REST sigue disponible; el socket se rechaza y el panel usa sondeo.
+# No usar InMemoryChannelLayer en producción: los procesos no compartirían los grupos.
+REDIS_URL = os.environ.get('REDIS_URL', '')
+CHANNEL_LAYERS = {
+    'default': {
+        'BACKEND': 'channels_redis.core.RedisChannelLayer',
+        'CONFIG': {'hosts': [REDIS_URL]},
+    },
+} if REDIS_URL else {}
+WEBSOCKET_ALLOWED_ORIGINS = [
+    o.strip() for o in os.environ.get('WEBSOCKET_ALLOWED_ORIGINS', '').split(',') if o.strip()
+] or _origenes or ['http://localhost:4200', 'http://127.0.0.1:4200']
 
 
 # Database
@@ -254,3 +269,6 @@ LOGGING = {
         'django.request': {'handlers': ['console'], 'level': 'ERROR', 'propagate': False},
     },
 }
+
+# Publicar únicamente después de aprobar usuarios/legal_documento.json y migrar usuarios.
+LEGAL_PUBLICADO = os.environ.get('LEGAL_PUBLICADO', 'false').strip().lower() == 'true'

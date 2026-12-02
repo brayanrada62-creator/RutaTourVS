@@ -1,37 +1,24 @@
 """Notificaciones push con Firebase Cloud Messaging (D1).
 
-Sin FIREBASE_CREDENTIALS no se envía nada (por ejemplo en desarrollo y en las pruebas): se registra en el log.
+Sin credenciales de Firebase no se envía nada (por ejemplo en desarrollo y en las pruebas): se registra en el log.
 El envío corre en un hilo aparte para no demorar la respuesta de la API.
 """
-import json
 import logging
 import threading
-
-from django.conf import settings
 
 from .models import Dispositivo
 
 logger = logging.getLogger(__name__)
-_app = None
-_candado = threading.Lock()
 
 
 def _firebase():
-    """La app de Firebase (se crea una vez). None si no hay credenciales o no son válidas."""
-    global _app
-    credenciales = getattr(settings, "FIREBASE_CREDENTIALS", "")
-    if not credenciales:
+    """Chat y avisos usan la misma instancia y cualquiera de las dos configuraciones existentes."""
+    from notificaciones.fcm import _iniciar
+    try:
+        return _iniciar()
+    except Exception:
+        logger.exception("No se pudo inicializar Firebase para el chat")
         return None
-    with _candado:
-        if _app is None:
-            try:
-                import firebase_admin
-                from firebase_admin import credentials
-                _app = firebase_admin.initialize_app(credentials.Certificate(json.loads(credenciales)), name="rutatour")
-            except Exception:
-                logger.exception("FIREBASE_CREDENTIALS no es válido: no se enviarán notificaciones")
-                return None
-    return _app
 
 
 def enviar_push(usuario_ids, titulo, cuerpo, datos=None):
@@ -41,7 +28,7 @@ def enviar_push(usuario_ids, titulo, cuerpo, datos=None):
         return 0
     app = _firebase()
     if app is None:
-        logger.info("Push sin enviar (falta FIREBASE_CREDENTIALS): %s a %s teléfonos", titulo, len(tokens))
+        logger.info("Push sin enviar (faltan credenciales de Firebase): %s a %s teléfonos", titulo, len(tokens))
         return 0
     from firebase_admin import messaging
     # Solo datos (sin 'notification'): así la app siempre lo recibe, también en segundo plano, y ella misma

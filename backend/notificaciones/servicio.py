@@ -2,7 +2,9 @@
 from usuarios.permisos import ROL_ADMIN, ROL_CLIENTE, ROL_CONDUCTOR, ROL_SUPER
 
 from . import fcm, ws
-from .models import DispositivoFCM, Notificacion, PreferenciaNotificacion, Tipo
+from usuarios.models import Dispositivo
+
+from .models import Notificacion, PreferenciaNotificacion, Tipo
 
 # Tipos que puede recibir cada rol: define qué interruptores ve cada usuario en preferencias.
 TIPOS_POR_ROL = {
@@ -72,10 +74,10 @@ def notificar(destinatario, tipo, titulo, mensaje, referencia_id=None, referenci
         referencia_id=referencia_id, referencia_tipo=referencia_tipo or REFERENCIA_POR_TIPO.get(tipo, ""),
         datos=datos,
     )
-    tokens = list(DispositivoFCM.objects.filter(usuario=destinatario).values_list("token", flat=True))
+    tokens = list(Dispositivo.objects.filter(usuario=destinatario).values_list("token", flat=True))
     invalidos = fcm.enviar_push(tokens, n.titulo, n.mensaje, datos_push(n))
     if invalidos:
-        DispositivoFCM.objects.filter(token__in=invalidos).delete()
+        Dispositivo.objects.filter(token__in=invalidos).delete()
     if destinatario.rol_id == ROL_ADMIN:
         ws.emitir(destinatario.id, {**notificacion_json(n), "fecha": n.fecha_creacion.isoformat()})
     return n

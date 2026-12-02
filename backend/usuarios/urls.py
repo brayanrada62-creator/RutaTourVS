@@ -1,5 +1,6 @@
 from django.urls import path
 from rest_framework_simplejwt.views import TokenRefreshView
+from .legal_views import DocumentosLegalesView, AceptacionLegalView
 from .views import (
     LoginView, DispositivoView, VerificarCorreoView, VerificarCorreoConfirmarView,
     LoginGoogleView,
@@ -14,6 +15,8 @@ from .views import (
 )
 
 urlpatterns = [
+    path('legal/documentos/', DocumentosLegalesView.as_view(), name='documentos-legales'),
+    path('legal/aceptacion/', AceptacionLegalView.as_view(), name='aceptacion-legal'),
     # Login
     path('login/', LoginView.as_view(), name='login'),
     path('dispositivo/', DispositivoView.as_view(), name='dispositivo'),

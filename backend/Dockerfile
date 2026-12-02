@@ -26,5 +26,5 @@ COPY . /app/
 # 7. Exponer puerto 8000
 EXPOSE 8000
 
-# 8. Arrancar con Gunicorn
-CMD ["sh", "-c", "python manage.py migrate --noinput && exec gunicorn config.wsgi:application --bind 0.0.0.0:8000"]
+# 8. HTTP y WebSocket con ASGI. PORT lo proporciona Render.
+CMD ["sh", "-c", "python manage.py migrate --noinput && exec uvicorn config.asgi:application --host 0.0.0.0 --port ${PORT:-8000} --no-access-log"]

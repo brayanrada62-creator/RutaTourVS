@@ -1,25 +1,34 @@
 """Envío del push con Firebase Cloud Messaging (solo el aviso; el historial vive en la base de datos).
 
-Se activa con FIREBASE_CREDENTIALS_FILE (JSON de la cuenta de servicio) y `pip install firebase-admin`.
+Chat y avisos comparten credenciales: FIREBASE_CREDENTIALS_FILE (ruta al JSON) o
+FIREBASE_CREDENTIALS (JSON como texto). El archivo tiene prioridad.
 Sin eso no hace nada: la notificación igual queda guardada y se ve en el centro de notificaciones.
 """
 import logging
-import os
+import json
+import threading
+
+from django.conf import settings
 
 logger = logging.getLogger(__name__)
 _app = None
+_candado = threading.Lock()
 
 
 def _iniciar():
     global _app
     if _app is not None:
         return _app
-    ruta = os.environ.get("FIREBASE_CREDENTIALS_FILE", "")
-    if not ruta:
+    ruta = getattr(settings, "FIREBASE_CREDENTIALS_FILE", "")
+    contenido = getattr(settings, "FIREBASE_CREDENTIALS", "")
+    if not ruta and not contenido:
         return None
     import firebase_admin
     from firebase_admin import credentials
-    _app = firebase_admin.initialize_app(credentials.Certificate(ruta))
+    with _candado:
+        if _app is None:
+            certificado = ruta if ruta else json.loads(contenido)
+            _app = firebase_admin.initialize_app(credentials.Certificate(certificado), name="rutatour")
     return _app
 
 

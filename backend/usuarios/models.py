@@ -110,3 +110,18 @@ class RecuperarContrasena(models.Model):
 
     class Meta:
         db_table = "recuperar_contrasena"
+
+
+class AceptacionLegal(models.Model):
+    """Evidencia por cuenta y versión: contenido exacto y hora del servidor, sin IP ni datos del dispositivo."""
+    usuario = models.ForeignKey(Usuario, on_delete=models.CASCADE, related_name="aceptaciones_legales")
+    version = models.CharField(max_length=80)
+    huella = models.CharField(max_length=64)
+    documento = models.JSONField()
+    acepta_terminos = models.BooleanField(default=False)
+    autoriza_datos = models.BooleanField(default=False)
+    aceptado_en = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        db_table = "aceptaciones_legales"
+        constraints = [models.UniqueConstraint(fields=("usuario", "version"), name="legal_usuario_version_unica")]

@@ -7,7 +7,8 @@ from django.utils import timezone
 
 from buses.models import Bus_Conductor, Viaje
 from buses.views import hoy_colombia
-from notificaciones.models import DispositivoFCM, Notificacion, PreferenciaNotificacion, Tipo
+from usuarios.models import Dispositivo
+from notificaciones.models import Notificacion, PreferenciaNotificacion, Tipo
 from paquetes.models import Itinerario
 from pagos.models import Pago
 from reservas.models import Reserva
@@ -98,7 +99,7 @@ class CambioViajeTest(Base):
     def test_cambio_de_parada_avisa_a_los_conductores_del_paquete(self):
         c = self.http(self.e.admin_a)
         base = {"titulo": "P", "paquete_id": self.e.paq_a.id, "dia": "1", "descripcion": "d", "hora": "08:00", "lugar": "Plaza"}
-        self.assertEqual(c.post("/api/itinerario/", base, format="json").status_code, 200)
+        self.assertEqual(c.post("/api/itinerario/", base, format="json").status_code, 201)
         self.assertEqual(self.de(self.e.cond_a).count(), 1)  # parada nueva
         parada = Itinerario.objects.get()
         c.put(f"/api/itinerario/{parada.id}/", {**base, "descripcion": "otra"}, format="json")
@@ -135,7 +136,7 @@ class PagoTest(Base):
         self.assertEqual(self.de(self.e.cliente).count(), 1)
 
     def test_preferencia_desactivada_no_guarda_ni_envia(self):  # HU-M-51.2
-        DispositivoFCM.objects.create(usuario=self.e.cliente, token="tok")
+        Dispositivo.objects.create(usuario=self.e.cliente, token="tok")
         self.http(self.e.cliente).put("/api/notificaciones/preferencias/", [{"tipo": "PAGO_APROBADO", "activa": False}], format="json")
         with mock.patch("notificaciones.fcm.enviar_push") as push, mock.patch("notificaciones.ws.emitir") as ws:
             self.decidir("aprobado")
@@ -144,7 +145,7 @@ class PagoTest(Base):
         ws.assert_not_called()
 
     def test_con_preferencia_activa_envia_push_con_datos(self):
-        DispositivoFCM.objects.create(usuario=self.e.cliente, token="tok")
+        Dispositivo.objects.create(usuario=self.e.cliente, token="tok")
         with mock.patch("notificaciones.fcm.enviar_push", return_value=[]) as push:
             self.decidir("aprobado")
         tokens, _titulo, _mensaje, datos = push.call_args.args
@@ -154,10 +155,10 @@ class PagoTest(Base):
                                  "referencia_id": n.referencia_id, "referencia_tipo": "compra"})
 
     def test_token_rechazado_por_fcm_se_borra(self):
-        DispositivoFCM.objects.create(usuario=self.e.cliente, token="viejo")
+        Dispositivo.objects.create(usuario=self.e.cliente, token="viejo")
         with mock.patch("notificaciones.fcm.enviar_push", return_value=["viejo"]):
             self.decidir("aprobado")
-        self.assertFalse(DispositivoFCM.objects.filter(token="viejo").exists())
+        self.assertFalse(Dispositivo.objects.filter(token="viejo").exists())
 
     def test_admin_recibe_por_websocket(self):
         with mock.patch("notificaciones.ws.emitir") as ws:
@@ -213,15 +214,15 @@ class EndpointsTest(Base):
     def test_dispositivo_registra_reasigna_y_borra_solo_el_propio(self):
         for ruta in ("/api/dispositivo/", "/api/dispositivos/fcm/"):
             self.assertEqual(self.c.post(ruta, {"token": "abc", "plataforma": "android"}, format="json").status_code, 200)
-        self.assertEqual(DispositivoFCM.objects.filter(token="abc", usuario=self.e.cliente).count(), 1)
+        self.assertEqual(Dispositivo.objects.filter(token="abc", usuario=self.e.cliente).count(), 1)
         otro = self.http(self.e.otro_cliente)
         otro.delete("/api/dispositivo/", {"token": "abc"}, format="json")
-        self.assertTrue(DispositivoFCM.objects.filter(token="abc").exists())  # no era suyo
+        self.assertTrue(Dispositivo.objects.filter(token="abc").exists())  # no era suyo
         otro.post("/api/dispositivo/", {"token": "abc"}, format="json")  # mismo teléfono, otra cuenta
-        self.assertEqual(DispositivoFCM.objects.get(token="abc").usuario, self.e.otro_cliente)
+        self.assertEqual(Dispositivo.objects.get(token="abc").usuario, self.e.otro_cliente)
         self.assertEqual(self.c.post("/api/dispositivo/", {}, format="json").status_code, 400)
         otro.delete("/api/dispositivo/", {"token": "abc"}, format="json")
-        self.assertFalse(DispositivoFCM.objects.filter(token="abc").exists())
+        self.assertFalse(Dispositivo.objects.filter(token="abc").exists())
 
 
 class NoRompeElFlujoTest(PagoTest):
@@ -248,7 +249,7 @@ class NoRompeElFlujoTest(PagoTest):
         self.assertEqual(r.status_code, 201)
 
     def test_fcm_caido_no_rompe_el_aviso(self):
-        DispositivoFCM.objects.create(usuario=self.e.cliente, token="tok")
+        Dispositivo.objects.create(usuario=self.e.cliente, token="tok")
         with mock.patch("notificaciones.fcm._iniciar", side_effect=RuntimeError("sin firebase")):
             self.assertEqual(self.decidir("aprobado").status_code, 200)
         self.assertEqual(self.de(self.e.cliente).count(), 1)  # el historial se guardó igual

@@ -30,9 +30,14 @@ DATABASES = {
     }
 }
 
-MIGRATION_MODULES = {app: None for app in ('usuarios', 'paquetes', 'reservas', 'pagos', 'buses', 'destinos')}
+MIGRATION_MODULES = {app: None for app in ('usuarios', 'paquetes', 'reservas', 'pagos', 'buses', 'destinos', 'planes', 'notificaciones')}
 
 PASSWORD_HASHERS = ['dev_settings.HasherRapido']
 
 # Las pruebas existentes crean usuarios sin el código del correo; las de A4 lo activan con override_settings.
 VERIFICAR_CORREO = False
+
+# Solo desarrollo y pruebas: un único proceso, sin Redis ni credenciales reales.
+CHANNEL_LAYERS = {'default': {'BACKEND': 'channels.layers.InMemoryChannelLayer'}}
+FIREBASE_CREDENTIALS = ''
+FIREBASE_CREDENTIALS_FILE = ''

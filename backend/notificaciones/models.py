@@ -37,13 +37,3 @@ class PreferenciaNotificacion(models.Model):
     class Meta:
         db_table = "preferencias_notificacion"
         constraints = [models.UniqueConstraint(fields=["usuario", "tipo"], name="preferencia_usuario_tipo_unica")]
-
-
-class DispositivoFCM(models.Model):
-    usuario = models.ForeignKey("usuarios.Usuario", on_delete=models.CASCADE, related_name="dispositivos_fcm")
-    token = models.CharField(max_length=255, unique=True)
-    plataforma = models.CharField(max_length=20, default="android")
-    fecha_actualizacion = models.DateTimeField(auto_now=True)
-
-    class Meta:
-        db_table = "dispositivos_fcm"
