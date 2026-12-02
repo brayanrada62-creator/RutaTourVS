@@ -30,7 +30,7 @@ DATABASES = {
     }
 }
 
-MIGRATION_MODULES = {app: None for app in ('usuarios', 'paquetes', 'reservas', 'pagos', 'buses', 'destinos', 'planes', 'notificaciones')}
+MIGRATION_MODULES = {app: None for app in ('usuarios', 'paquetes', 'reservas', 'pagos', 'buses', 'destinos', 'planes', 'notificaciones', 'biometria')}
 
 PASSWORD_HASHERS = ['dev_settings.HasherRapido']
 
@@ -41,3 +41,6 @@ VERIFICAR_CORREO = False
 CHANNEL_LAYERS = {'default': {'BACKEND': 'channels.layers.InMemoryChannelLayer'}}
 FIREBASE_CREDENTIALS = ''
 FIREBASE_CREDENTIALS_FILE = ''
+
+# Las pruebas históricas no requieren aceptación; las legales la activan explícitamente.
+LEGAL_PUBLICADO = False

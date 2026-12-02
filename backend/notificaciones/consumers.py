@@ -1,6 +1,6 @@
 """WebSocket del panel web: ws://<host>/ws/alertas/?token=<access JWT>.
 
-Solo los administradores (rol 2) se conectan, y cada uno se une únicamente a su propio grupo
+Administradores (rol 2) y superadministradores (rol 1) se conectan, y cada uno se une únicamente a su propio grupo
 `notif_usuario_<id>`; así nadie recibe avisos de otra agencia (el alcance lo decide `notificar`, no el panel).
 Requiere `channels` (ver config/asgi.py); sin él este módulo no se importa y la API REST sigue igual.
 """
@@ -25,18 +25,18 @@ def admin_del_token(token):
     from rest_framework_simplejwt.tokens import AccessToken
 
     from usuarios.models import Usuario
-    from usuarios.permisos import ROL_ADMIN
+    from usuarios.permisos import ROL_ADMIN, ROL_SUPER
 
     try:
         datos = AccessToken(token)
         auth_user = User.objects.filter(id=datos["user_id"]).first()
     except (TokenError, KeyError, TypeError, ValueError):
         return None
-    if auth_user is None:
+    if auth_user is None or not auth_user.is_active:
         return None
     correo = auth_user.email or auth_user.username
     usuario = Usuario.objects.filter(correo__iexact=correo, activo=True).first()
-    return usuario if usuario is not None and usuario.rol_id == ROL_ADMIN else None
+    return usuario if usuario is not None and usuario.rol_id in (ROL_ADMIN, ROL_SUPER) else None
 
 
 class AlertasConsumer(AsyncJsonWebsocketConsumer):

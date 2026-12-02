@@ -245,7 +245,7 @@ class SolicitudPlanView(APIView):
         if error_foto:
             return Response({'message': error_foto}, status=status.HTTP_400_BAD_REQUEST)
         if SolicitudPlan.objects.filter(id_agencia_id=agencia_id, estado='pendiente').exists():
-            return Response({'message': 'Ya hay un comprobante en revisión'}, status=status.HTTP_400_BAD_REQUEST)
+            return Response({'message': 'Ya hay un comprobante en revisión'}, status=status.HTTP_409_CONFLICT)
         solicitud = SolicitudPlan.objects.create(
             id_agencia_id=agencia_id,
             id_plan=plan,
@@ -268,7 +268,7 @@ class SolicitudPlanResolverView(APIView):
         if solicitud is None:
             return Response({'message': 'El comprobante no existe'}, status=status.HTTP_404_NOT_FOUND)
         if solicitud.estado != 'pendiente':
-            return Response({'message': 'Ese comprobante ya fue revisado'}, status=status.HTTP_400_BAD_REQUEST)
+            return Response({'message': 'Ese comprobante ya fue revisado'}, status=status.HTTP_409_CONFLICT)
         if accion == 'aprobar':
             activar_membresia(solicitud)
         elif accion == 'rechazar':

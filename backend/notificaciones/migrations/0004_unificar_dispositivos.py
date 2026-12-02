@@ -37,5 +37,9 @@ class Migration(migrations.Migration):
     ]
     operations = [
         migrations.RunPython(unificar, restaurar),
-        migrations.DeleteModel(name="DispositivoFCM"),
+        # Se conserva la tabla anterior durante el despliegue para las instancias aún activas.
+        migrations.SeparateDatabaseAndState(
+            database_operations=[],
+            state_operations=[migrations.DeleteModel(name="DispositivoFCM")],
+        ),
     ]

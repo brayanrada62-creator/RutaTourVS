@@ -285,7 +285,7 @@ ESTADOS_BUS = dict(Bus.ESTADOS)  # activo, mantenimiento, inactivo
 
 
 def buses_visibles(yo):
-    """Multitenant: superadmin ve todos; admin y conductor, solo los de su(s) agencia(s);
+    """Multitenant: superadmin ve todos; admin, los de sus agencias; conductor, solo sus buses asignados;
     cliente o sin sesión, ninguno (la app del cliente recibe placa y tipo de bus dentro de /viaje/)."""
     base = Bus.objects.prefetch_related("tipos_bus", "marcas_bus__marca")
     if es_super(yo):

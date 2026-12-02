@@ -282,5 +282,5 @@ LOGGING = {
     },
 }
 
-# Publicar únicamente después de aprobar usuarios/legal_documento.json y migrar usuarios.
-LEGAL_PUBLICADO = os.environ.get('LEGAL_PUBLICADO', 'false').strip().lower() == 'true'
+# Versión de exposición aprobada: datos ficticios identificados en el documento.
+LEGAL_PUBLICADO = os.environ.get('LEGAL_PUBLICADO', 'true').strip().lower() == 'true'

@@ -587,8 +587,12 @@ class BusMultitenantTest(TestCase):
         placas = {b["placa"] for b in self.admin.get("/api/bus/").json()}
         self.assertEqual(placas, {"AAA111", "AAA222"})
         self.assertEqual(len(Escenario.cliente_http(self.e.super).get("/api/bus/").json()), 3)
-        self.assertEqual({b["placa"] for b in Escenario.cliente_http(self.e.cond_a).get("/api/bus/").json()},
-                         {"AAA111", "AAA222"})
+        conductor = Escenario.cliente_http(self.e.cond_a)
+        self.assertEqual(conductor.get("/api/bus/").json(), [])
+        Bus_Conductor.objects.create(bus=self.e.bus_a, conductor=self.e.cond_a)
+        # Ni un bus sin asignar ni una asociación incoherente a otra agencia se filtran al conductor.
+        Bus_Conductor.objects.create(bus=self.e.bus_b, conductor=self.e.cond_a)
+        self.assertEqual({b["placa"] for b in conductor.get("/api/bus/").json()}, {"AAA111"})
         self.assertEqual(Escenario.cliente_http(self.e.cliente).get("/api/bus/").json(), [])
         self.assertEqual(Escenario.cliente_http().get("/api/bus/").json(), [])
         self.assertEqual(self.admin.get(f"/api/bus/{self.e.bus_b.id}/").status_code, 404)

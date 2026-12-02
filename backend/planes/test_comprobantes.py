@@ -41,8 +41,8 @@ class ComprobantePlanTest(TestCase):
             self.assertEqual(superadmin.get(ruta).json()[0]["id"], solicitud["id"])
 
             detalle = f"{ruta}{solicitud['id']}/"
-            self.assertEqual(admin.patch(detalle, {"estado": "aprobado"}, format="json").status_code, 403)
-            revisada = superadmin.patch(detalle, {"estado": "rechazado", "motivo": "Foto borrosa"}, format="json")
+            self.assertEqual(admin.post(detalle + "aprobar/", {}, format="json").status_code, 403)
+            revisada = superadmin.post(detalle + "rechazar/", {"motivo": "Foto borrosa"}, format="json")
             self.assertEqual(revisada.status_code, 200)
             self.assertEqual(admin.get(ruta).json()[0]["motivo"], "Foto borrosa")
-            self.assertEqual(superadmin.patch(detalle, {"estado": "aprobado"}, format="json").status_code, 409)
+            self.assertEqual(superadmin.post(detalle + "aprobar/", {}, format="json").status_code, 409)

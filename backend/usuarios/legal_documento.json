@@ -1,25 +1,75 @@
 {
-  "version": "2026-12-02-borrador",
+  "version": "exposicion-2026-12-02-v1",
   "actualizado": "2026-12-02",
-  "responsable": {"nombre": "", "nit": "", "direccion": "", "correo": ""},
+  "demostracion": true,
+  "responsable": {
+    "nombre": "Proyecto RutaTour (responsable de demostración)",
+    "nit": "DEMO-000000000",
+    "direccion": "Dirección de ejemplo para exposición, Colombia",
+    "correo": "soporte@rutatour.example"
+  },
   "terminos": [
-    {"titulo": "1. Sobre este documento", "contenido": "BORRADOR PARA REVISIÓN. Este texto todavía no está vigente. Antes de publicarlo deben confirmarse la identidad del operador de RutaTour, sus canales de atención y las condiciones comerciales aplicables. No se solicita aceptar este borrador."},
-    {"titulo": "2. Uso de RutaTour", "contenido": "RutaTour permite consultar planes de agencias, seleccionar una salida y sus asientos, gestionar reservas, adjuntar comprobantes de pago y consultar tickets. El conductor dispone de funciones de operación del viaje. La información de cada plan debe revisarse antes de reservar."},
-    {"titulo": "3. Tu cuenta y los pasajeros", "contenido": "Proporciona datos correctos y conserva tus credenciales de acceso. Si reservas para otra persona, comprueba su nombre y documento e infórmale del uso de sus datos para la reserva. Reporta accesos que no reconozcas mediante el canal de atención que se defina para RutaTour."},
-    {"titulo": "4. Salidas, asientos y reservas", "contenido": "Revisa el destino, la fecha, la hora, el bus, los asientos y el importe antes de continuar. La disponibilidad se confirma con el servidor; un asiento puede dejar de estar disponible mientras realizas la selección. Consulta el estado de tu reserva y conserva su referencia."},
-    {"titulo": "5. Pagos y comprobantes", "contenido": "Comprueba los datos bancarios y el titular mostrados para la agencia antes de transferir. Adjuntar un comprobante no significa que el pago haya sido aprobado: revisa el estado de la reserva y las observaciones de la agencia. No envíes contraseñas bancarias ni códigos de seguridad por el chat."},
-    {"titulo": "6. Condiciones del viaje y cancelaciones", "contenido": "La agencia debe informar las condiciones particulares del plan, lo que incluye, sus restricciones y los procedimientos para cambios, cancelaciones y devoluciones antes de contratar. PENDIENTE DE REVISIÓN: definir los procedimientos de atención y su presentación antes del pago. Este borrador no establece penalizaciones, plazos de devolución ni renuncias a derechos del consumidor."},
-    {"titulo": "7. Uso responsable", "contenido": "Utiliza la aplicación para sus fines de consulta, reserva y operación. No compartas comprobantes falsos, suplantes a otras personas ni intentes acceder a cuentas o viajes ajenos. Los incidentes deben comunicarse mediante los canales oficiales que se definan."},
-    {"titulo": "8. Atención y nuevas versiones", "contenido": "PENDIENTE: identificar al operador, su NIT, dirección, correo de atención y relación con las agencias. Los términos estarán disponibles desde Mi perfil. Cuando se publique una nueva versión que requiera aceptación, se mostrará antes de continuar con las funciones de la cuenta."}
+    {
+      "titulo": "1. Alcance de esta versión",
+      "contenido": "Esta versión de RutaTour se presenta con fines de exposición y demostración del proyecto. Los datos de identificación, dirección y correo del responsable son ficticios. Al aceptar se registra en tu cuenta la conformidad con estas condiciones para esta versión de exposición. No se presenta este documento como un contrato comercial definitivo."
+    },
+    {
+      "titulo": "2. Funciones de la plataforma",
+      "contenido": "RutaTour permite consultar planes de agencias, elegir una fecha de salida y asientos, gestionar reservas, adjuntar comprobantes y consultar tickets. Los conductores disponen de funciones de operación y seguimiento de los viajes. Revisa la información de cada plan antes de continuar con una reserva."
+    },
+    {
+      "titulo": "3. Cuenta y datos del pasajero",
+      "contenido": "Utiliza información que tengas autorización para proporcionar y protege tus credenciales. Si reservas para otra persona, comprueba sus datos e infórmale de su uso para la reserva. Para la exposición se recomienda utilizar cuentas y pasajeros de demostración. No compartas contraseñas ni códigos de seguridad en mensajes o comprobantes."
+    },
+    {
+      "titulo": "4. Salidas y reservas",
+      "contenido": "Antes de confirmar, revisa el destino, la fecha, la hora, el bus, los asientos y el importe. La disponibilidad se verifica con el servidor: un asiento puede dejar de estar disponible durante la selección. Consulta el resultado de la operación y conserva la referencia de la reserva."
+    },
+    {
+      "titulo": "5. Pagos y comprobantes",
+      "contenido": "La aplicación muestra los datos de pago de la agencia asociados a la reserva. Adjuntar un comprobante no significa que el pago esté aprobado; la agencia revisa la información y actualiza su estado. Para la exposición utiliza operaciones de demostración y no transfieras dinero a datos que no hayas verificado."
+    },
+    {
+      "titulo": "6. Cambios, cancelaciones y atención",
+      "contenido": "Las condiciones específicas de cada viaje deben consultarse con la agencia antes de contratarlo. Esta versión de exposición no establece penalizaciones ni plazos comerciales de devolución. Las consultas sobre las operaciones realizadas durante la presentación se coordinan directamente con el equipo que expone el proyecto. El correo mostrado es únicamente un ejemplo."
+    },
+    {
+      "titulo": "7. Uso responsable",
+      "contenido": "No suplantes a otras personas, no utilices comprobantes falsos para obtener servicios ni intentes acceder a cuentas ajenas. La plataforma se debe utilizar para las funciones de consulta, reserva y operación previstas. Comunica cualquier incidencia al equipo del proyecto durante la demostración."
+    },
+    {
+      "titulo": "8. Consulta y actualizaciones",
+      "contenido": "Puedes consultar los términos y la política de privacidad desde Mi perfil. La aceptación se asocia a tu cuenta y a la versión del documento. Si se publica una nueva versión que requiera aceptación, se solicitará nuevamente. Antes de una comercialización se sustituirán los datos ficticios y se publicarán las condiciones correspondientes al servicio real."
+    }
   ],
   "privacidad": [
-    {"titulo": "1. Estado y responsable", "contenido": "BORRADOR PARA REVISIÓN. Deben completarse el nombre o razón social del responsable del tratamiento, NIT, domicilio, correo y canal para consultas y reclamos. Esta política no está vigente y todavía no se solicita autorización sobre este borrador."},
-    {"titulo": "2. Datos utilizados", "contenido": "Según las funciones utilizadas, la plataforma maneja datos de identificación y contacto, credenciales de acceso, información del pasajero, reservas, tickets, comprobantes, mensajes, fotografías de perfil y datos operativos del conductor. También registra el dispositivo para enviar notificaciones cuando corresponda. Debe confirmarse el inventario completo antes de publicar esta política."},
-    {"titulo": "3. Finalidades", "contenido": "Las finalidades propuestas son crear y proteger la cuenta, verificar el correo, gestionar reservas y pagos, emitir y consultar tickets, atender mensajes y operar los viajes. El sistema conserva la versión de los documentos aceptados, su contenido y la fecha de aceptación. La autorización para estos fines no incluye por sí sola publicidad ni finalidades adicionales."},
-    {"titulo": "4. Ubicación y permisos", "contenido": "El conductor utiliza la ubicación para el seguimiento operativo cuando inicia un recorrido. La cámara puede utilizarse para escanear el código de abordaje o documentar una inspección, y la galería para elegir fotografías y comprobantes. Los permisos del dispositivo se solicitan por separado; aceptar esta política no concede automáticamente acceso a la ubicación, cámara o notificaciones."},
-    {"titulo": "5. Agencias y proveedores", "contenido": "La agencia vinculada a una reserva necesita información para atender el viaje, verificar pagos y gestionar pasajeros. El proyecto utiliza servicios como Firebase para notificaciones y almacenamiento externo para archivos, según su configuración. PENDIENTE: identificar los proveedores efectivos, sus roles, las transmisiones o transferencias y las medidas contractuales correspondientes."},
-    {"titulo": "6. Conservación y protección", "contenido": "PENDIENTE: definir los periodos y criterios de conservación de cuentas, comprobantes, mensajes, ubicaciones y registros de aceptación, así como los procedimientos de eliminación y las medidas de protección aplicables. Esta política no promete eliminación inmediata ni conservación indefinida."},
-    {"titulo": "7. Derechos y atención", "contenido": "El titular debe poder conocer, actualizar y rectificar sus datos, solicitar información sobre su uso y ejercer los demás derechos que correspondan, incluida la supresión o revocatoria cuando procedan. PENDIENTE: definir un canal verificable, el procedimiento para acreditar identidad y la atención de consultas y reclamos. No deben enviarse documentos de identidad a contactos que no hayan sido confirmados como oficiales."},
-    {"titulo": "8. Autorización y cambios", "contenido": "La versión final debe explicar de forma clara las finalidades y el alcance de la autorización. Los términos del servicio y la autorización de tratamiento se presentarán en casillas separadas, inicialmente desmarcadas. Las versiones nuevas estarán disponibles para consulta; si requieren una nueva aceptación, se solicitará expresamente."}
+    {
+      "titulo": "1. Responsable y contexto",
+      "contenido": "Esta política corresponde a la versión de exposición del proyecto RutaTour. Los datos del responsable que aparecen al inicio son ficticios y no corresponden a un canal comercial de atención. Para consultas durante la presentación, dirígete directamente al equipo del proyecto. La aceptación de esta versión se registra como parte de la demostración."
+    },
+    {
+      "titulo": "2. Información utilizada",
+      "contenido": "Según las funciones utilizadas, la plataforma maneja datos de identificación y contacto, credenciales, datos del pasajero, reservas, tickets, comprobantes, mensajes, fotografías y datos operativos del conductor. También puede registrar el dispositivo para notificaciones. Evita introducir documentos, archivos o datos personales innecesarios durante la exposición."
+    },
+    {
+      "titulo": "3. Finalidades",
+      "contenido": "La información se utiliza para crear y proteger la cuenta, verificar el correo, gestionar reservas y pagos, consultar tickets, atender mensajes y operar los viajes. Se guarda la versión y el contenido de los documentos aceptados junto con la fecha del servidor. La aceptación no incluye por sí sola publicidad ni otras finalidades distintas de las descritas."
+    },
+    {
+      "titulo": "4. Permisos del dispositivo",
+      "contenido": "La ubicación del conductor se utiliza para el seguimiento operativo cuando se inicia un recorrido. La cámara puede utilizarse para el código de abordaje o las inspecciones, y la galería para elegir imágenes y comprobantes. Estos permisos se solicitan por separado: aceptar la política no concede automáticamente acceso a ubicación, cámara o notificaciones."
+    },
+    {
+      "titulo": "5. Agencias y servicios técnicos",
+      "contenido": "La agencia vinculada a la reserva utiliza la información necesaria para atender el viaje, revisar pagos y gestionar pasajeros. Según su configuración, el proyecto utiliza Firebase para notificaciones y servicios de almacenamiento de archivos como Cloudinary. No compartas información que no tengas autorización para proporcionar ni credenciales bancarias."
+    },
+    {
+      "titulo": "6. Conservación y solicitudes",
+      "contenido": "Esta versión no establece un plazo comercial de conservación ni promete una eliminación automática. El equipo del proyecto gestiona los datos de la demostración y las solicitudes relacionadas con ellos. Durante la exposición puedes solicitar información, corrección o eliminación directamente al equipo, según corresponda. No envíes documentos al correo ficticio mostrado."
+    },
+    {
+      "titulo": "7. Aceptación y versiones",
+      "contenido": "Los términos y la autorización de tratamiento se presentan en casillas separadas e inicialmente desmarcadas. Debes revisar ambos documentos antes de continuar. La aceptación se guarda por cuenta y versión, por lo que se conserva al volver a iniciar sesión. Una versión futura para el servicio comercial identificará al responsable real y sus canales y condiciones de atención."
+    }
   ]
 }

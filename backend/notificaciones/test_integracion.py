@@ -165,3 +165,17 @@ class TransporteAsgiTest(SimpleTestCase):
 
         with mock.patch('notificaciones.consumers.admin_del_token', return_value=mock.Mock(id=7)):
             async_to_sync(escenario)()
+
+
+class PermisosSocketTest(TestCase):
+    def test_socket_reconoce_admin_y_super_y_rechaza_cliente(self):
+        from notificaciones.consumers import admin_del_token
+        escenario = Escenario()
+        for usuario in (escenario.admin_a, escenario.super, escenario.cliente):
+            api = Escenario.cliente_http(usuario)
+            token = api._credentials['HTTP_AUTHORIZATION'].removeprefix('Bearer ')
+            resultado = admin_del_token(token)
+            if usuario.rol_id in (1, 2):
+                self.assertEqual(resultado.id, usuario.id)
+            else:
+                self.assertIsNone(resultado)
