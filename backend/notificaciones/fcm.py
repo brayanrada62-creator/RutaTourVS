@@ -4,8 +4,8 @@ Chat y avisos comparten credenciales: FIREBASE_CREDENTIALS_FILE (ruta al JSON) o
 FIREBASE_CREDENTIALS (JSON como texto). El archivo tiene prioridad.
 Sin eso no hace nada: la notificación igual queda guardada y se ve en el centro de notificaciones.
 """
-import logging
 import json
+import logging
 import threading
 
 from django.conf import settings
@@ -33,8 +33,7 @@ def _iniciar():
 
 
 def enviar_push(tokens, titulo, mensaje, datos):
-    """Manda el push a cada token. Devuelve los tokens que FCM rechazó por inválidos (hay que borrarlos).
-    Nunca lanza: un fallo de FCM no debe romper la operación de negocio que originó el aviso."""
+
     if not tokens:
         return []
     try:

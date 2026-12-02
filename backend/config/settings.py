@@ -61,6 +61,7 @@ INSTALLED_APPS = [
     'planes',
     'notificaciones',
     'channels',
+    'biometria',
 ]
 # CORS: en Render definir CORS_ALLOWED_ORIGINS con el dominio del panel Angular,
 # separado por comas (ej. https://rutatour-admin.onrender.com). Sin la variable se permite todo.
@@ -98,6 +99,17 @@ REST_FRAMEWORK = {
 # quien no usa la app en 7 días sí debe volver a entrar). El panel web cierra antes: 30 min sin actividad.
 # BLACKLIST_AFTER_ROTATION=False: las apps ya instaladas que no guardan el refresh nuevo siguen usando el
 # suyo hasta que venza (como antes). Suspender o desactivar la agencia revoca todos (revocar_sesiones).
+# WebAuthn (Touch ID, Windows Hello, Face ID). Respaldo si la petición no trae Origin.
+# Con Origin, biometria/views.py usa el dominio de esa página: localhost en local y el https publicado en el panel.
+# Una credencial de localhost no sirve en el dominio publicado.
+WEBAUTHN_RP_ID = os.environ.get('WEBAUTHN_RP_ID', 'localhost')
+WEBAUTHN_RP_NAME = 'Ruta Tour'
+WEBAUTHN_ORIGINS = [
+    origen.strip()
+    for origen in os.environ.get('WEBAUTHN_ORIGINS', 'http://localhost:4200').split(',')
+    if origen.strip()
+]
+
 SIMPLE_JWT = {
     'ACCESS_TOKEN_LIFETIME': timedelta(hours=1),
     'REFRESH_TOKEN_LIFETIME': timedelta(days=7),
